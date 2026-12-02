@@ -72,9 +72,9 @@ joint_names = [
 ]
 
 # What the servo accepts. A command above one of these is dropped WHOLE, not clamped.
-cap_linear_mps = 0.15     # magnitude of a twist's linear part
-cap_angular_rps = 0.35    # magnitude of its angular part
-cap_joint_rps = 0.35      # per joint
+cap_linear_mps = 0.25     # magnitude of a twist's linear part
+cap_angular_rps = 0.60    # magnitude of its angular part
+cap_joint_rps = 0.60      # per joint
 
 # Dead-man switch: the arm stops this long after the last message it received.
 command_timeout_s = 0.15

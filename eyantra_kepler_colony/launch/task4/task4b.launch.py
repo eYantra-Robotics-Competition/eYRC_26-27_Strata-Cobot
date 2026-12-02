@@ -2,23 +2,23 @@
 # -*- coding: utf-8 -*-
 '''
 *****************************************************************************************
-*  Filename:       task3b.launch.py
-*  Description:    Task 3B -- the Task 3A run with noisier sensors, and rocks that may stand
-*                  a little away from where /map shows them. Brings up the arena, the UR7e
-*                  with its mast RealSense and magnet, four ores on the conveyor, a randomly
-*                  selected rock map and the eBot at home, then opens RViz. The ore package
-*                  appears only when /spawn_ore_package grants it.
+*  Filename:       task4b.launch.py
+*  Description:    Task 4B -- the full theme run, with noisier sensors and rocks that may
+*                  stand a little away from where /map shows them. Brings up the arena, the
+*                  UR7e with its mast RealSense and magnet, six ores on the conveyor, a
+*                  randomly selected rock map and the eBot at home, then opens RViz. Each ore
+*                  package appears only when /spawn_ore_package grants it, two at most.
 *
-*                      ros2 launch eyantra_kepler_colony task3b.launch.py
-*                      ros2 launch eyantra_kepler_colony task3b.launch.py gui:=false
+*                      ros2 launch eyantra_kepler_colony task4b.launch.py
+*                      ros2 launch eyantra_kepler_colony task4b.launch.py gui:=false
 *
 *                  It does NOT run any of your nodes. Run them alongside this once it prints
-*                  "Task 3B world ready: Start your nodes now.":
+*                  "Task 4B world ready: Start your nodes now.":
 *
-*                      ros2 run algorithms task3B_perception.py
-*                      ros2 run algorithms task3B_manipulation.py
-*                      ros2 run algorithms task3B_planning.py
-*                      ros2 run algorithms task3B_navigation.py
+*                      ros2 run algorithms task4B_perception.py
+*                      ros2 run algorithms task4B_manipulation.py
+*                      ros2 run algorithms task4B_planning.py
+*                      ros2 run algorithms task4B_navigation.py
 *
 *                  What the arena gives you:
 *
@@ -36,7 +36,8 @@
 *                      /cmd_vel            drive the base by publishing here
 *                      /spawn_ore_package  std_srvs/Trigger SERVICE. Succeeds only while the
 *                                          eBot stands still on the ore drop pose (6.0, 1.9)
-*                                          with no package on it, and drops one onto its deck
+*                                          with no package on it, and drops one onto its deck.
+*                                          Two packages at most in a run
 *
 *  Target:         ROS 2 Jazzy + Gazebo Harmonic (gz-sim 8)
 *****************************************************************************************
@@ -220,7 +221,7 @@ def generate_launch_description():
         output="screen",
         condition=IfCondition(LaunchConfiguration("rviz")),
         parameters=[{"use_sim_time": True}],
-        arguments=["-d", PathJoinSubstitution([pkg_share, "rviz", "task3.rviz"])],
+        arguments=["-d", PathJoinSubstitution([pkg_share, "rviz", "task4.rviz"])],
     )
 
     ready = _ready_line(
@@ -231,7 +232,7 @@ def generate_launch_description():
             ("parameter_bridge", "[ebot_bridge]: Creating ROS->GZ Bridge: [/cmd_vel"),
         ],
         ("rviz2", "[rviz2]: Trying to create a map"),
-        "Task 3B world ready: Start your nodes now.",
+        "Task 4B world ready: Start your nodes now.",
     )
 
     return LaunchDescription(
